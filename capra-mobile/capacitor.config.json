@@ -1,0 +1,18 @@
+{
+  "appId": "com.capratrade.journal",
+  "appName": "Capra Journal",
+  "webDir": "www",
+  "backgroundColor": "#0b0a08",
+  "appendUserAgent": "CapraJournalApp",
+  "server": {
+    "url": "https://caprajournal.up.railway.app/app.html",
+    "errorPath": "offline.html"
+  },
+  "android": {
+    "backgroundColor": "#0b0a08"
+  },
+  "ios": {
+    "backgroundColor": "#0b0a08",
+    "contentInset": "never"
+  }
+}

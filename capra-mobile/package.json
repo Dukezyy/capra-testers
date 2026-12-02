@@ -1,0 +1,23 @@
+{
+  "name": "capra-mobile",
+  "version": "1.0.0",
+  "description": "Capra Journal for Android and iOS: a Capacitor app that opens the live journal.",
+  "scripts": {
+    "build": "node -e \"require('fs').accessSync('www/index.html')\"",
+    "sync": "cap sync",
+    "open:android": "cap open android",
+    "open:ios": "cap open ios"
+  },
+  "license": "ISC",
+  "type": "commonjs",
+  "dependencies": {
+    "@capacitor/app": "^9.0.2",
+    "@capacitor/core": "^9.0.0"
+  },
+  "devDependencies": {
+    "@capacitor/android": "^9.0.0",
+    "@capacitor/cli": "^9.0.0",
+    "@capacitor/ios": "^9.0.0"
+  },
+  "private": true
+}
