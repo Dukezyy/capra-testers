@@ -1,0 +1,50 @@
+# Builds the Capra Journal Android app (capra-mobile) and puts the APK on the "capra-app" pre-release,
+# so it can be downloaded straight to a phone. Started by hand:  gh workflow run capra-apk.yml
+name: Capra app (Android APK)
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write   # the capra-app pre-release
+
+jobs:
+  apk:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    defaults:
+      run:
+        working-directory: capra-mobile
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 21
+      - uses: android-actions/setup-android@v3
+      - name: Install and sync
+        run: |
+          npm ci
+          npx cap sync android
+      - name: Build the APK
+        working-directory: capra-mobile/android
+        run: |
+          chmod +x gradlew
+          ./gradlew assembleDebug --no-daemon --stacktrace
+          cp app/build/outputs/apk/debug/app-debug.apk "$GITHUB_WORKSPACE/capra-journal.apk"
+          sha256sum "$GITHUB_WORKSPACE/capra-journal.apk"
+      - name: Publish to the capra-app pre-release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cd "$GITHUB_WORKSPACE"
+          notes="Capra Journal for Android, built from ${GITHUB_SHA::7}. On the phone: open this page, tap capra-journal.apk, then allow installing from the browser when Android asks."
+          if gh release view capra-app >/dev/null 2>&1; then
+            gh release upload capra-app capra-journal.apk --clobber
+            gh release edit capra-app --notes "$notes"
+          else
+            gh release create capra-app capra-journal.apk --prerelease --title "Capra Journal app (Android)" --notes "$notes" --target "$GITHUB_SHA"
+          fi
