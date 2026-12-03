@@ -24,7 +24,7 @@ jobs:
         with:
           distribution: temurin
           java-version: 21
-      - uses: android-actions/setup-android@v3
+      # the Android SDK is already on GitHub's Ubuntu runners (ANDROID_HOME); Gradle fetches the platform it needs
       - name: Install and sync
         run: |
           npm ci
